@@ -1,0 +1,28 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "CG: build & run current file",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        "-c",
+        "cd \"$(dirname \"${file}\")\" && mkdir -p build && g++ -std=c++17 -O2 -Iinclude \"${file}\" -lX11 -o \"build/${fileBasenameNoExtension}\" && \"./build/${fileBasenameNoExtension}\""
+      ],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "CG: build all (make)",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        "-c",
+        "d=\"${workspaceFolder}\"; [ -d \"$d/Linux\" ] && d=\"$d/Linux\"; cd \"$d\" && make"
+      ],
+      "problemMatcher": ["$gcc"],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    }
+  ]
+}
