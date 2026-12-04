@@ -1,55 +1,56 @@
-/*
- * Experiment 15 : Spline interpolation with uniform cubic B-spline bases
- * For control points P[i] .. P[i+3] and t in [0,1]:
- *   B0 = (1-t)^3 / 6
- *   B1 = (3t^3 - 6t^2 + 4) / 6
- *   B2 = (-3t^3 + 3t^2 + 3t + 1) / 6
- *   B3 = t^3 / 6
- *   P(t) = B0*P[i] + B1*P[i+1] + B2*P[i+2] + B3*P[i+3]
- */
+// Exp 15 - uniform cubic B-spline curve
 #include <graphics.h>
 #include <conio.h>
 
 struct Pt { double x, y; };
 
-Pt cp[7] = {{60, 400}, {140, 110}, {260, 430}, {360, 90},
-            {480, 380}, {560, 140}, {610, 280}};
+Pt control[7] = {{60, 400}, {140, 110}, {260, 430}, {360, 90},
+                 {480, 380}, {560, 140}, {610, 280}};
+
+// One point of the curve, from 4 control points and t in [0,1].
+Pt splinePoint(Pt p0, Pt p1, Pt p2, Pt p3, double t) {
+    double b0 = (1 - t) * (1 - t) * (1 - t) / 6.0;
+    double b1 = (3 * t * t * t - 6 * t * t + 4) / 6.0;
+    double b2 = (-3 * t * t * t + 3 * t * t + 3 * t + 1) / 6.0;
+    double b3 = t * t * t / 6.0;
+
+    Pt p;
+    p.x = b0 * p0.x + b1 * p1.x + b2 * p2.x + b3 * p3.x;
+    p.y = b0 * p0.y + b1 * p1.y + b2 * p2.y + b3 * p3.y;
+    return p;
+}
 
 int main() {
     int gd = DETECT, gm;
     initgraph(&gd, &gm, "");
 
-    /* control polygon */
+    // Control polygon
     setcolor(DARKGRAY);
     for (int i = 0; i < 6; i++)
-        line((int)cp[i].x, (int)cp[i].y, (int)cp[i + 1].x, (int)cp[i + 1].y);
+        line((int)control[i].x, (int)control[i].y,
+             (int)control[i + 1].x, (int)control[i + 1].y);
 
-    /* four cubic segments, each controlled by 4 points */
+    // Four curve segments; segment i uses control points i..i+3.
     setcolor(YELLOW);
     for (int i = 0; i <= 3; i++) {
-        int px = 0, py = 0;
-        bool first = true;
-        for (double t = 0; t <= 1.0; t += 0.001) {
-            double b0 = (1 - t) * (1 - t) * (1 - t) / 6.0;
-            double b1 = (3 * t * t * t - 6 * t * t + 4) / 6.0;
-            double b2 = (-3 * t * t * t + 3 * t * t + 3 * t + 1) / 6.0;
-            double b3 = t * t * t / 6.0;
-            double x = b0 * cp[i].x + b1 * cp[i + 1].x +
-                       b2 * cp[i + 2].x + b3 * cp[i + 3].x;
-            double y = b0 * cp[i].y + b1 * cp[i + 1].y +
-                       b2 * cp[i + 2].y + b3 * cp[i + 3].y;
-            if (!first) line(px, py, (int)(x + 0.5), (int)(y + 0.5));
-            px = (int)(x + 0.5); py = (int)(y + 0.5); first = false;
+        Pt prev = splinePoint(control[i], control[i + 1],
+                              control[i + 2], control[i + 3], 0);
+        for (double t = 0.01; t <= 1.0; t += 0.01) {
+            Pt q = splinePoint(control[i], control[i + 1],
+                               control[i + 2], control[i + 3], t);
+            line((int)(prev.x + 0.5), (int)(prev.y + 0.5),
+                 (int)(q.x + 0.5), (int)(q.y + 0.5));
+            prev = q;
         }
     }
 
-    /* control points */
+    // Control points
     setcolor(WHITE);
-    for (int i = 0; i < 7; i++) circle((int)cp[i].x, (int)cp[i].y, 4);
+    for (int i = 0; i < 7; i++)
+        circle((int)control[i].x, (int)control[i].y, 4);
 
-    outtextxy(15, 10, "Uniform cubic B-spline (blending functions)");
-    outtextxy(15, 30, "B0..B3 = (1-t)^3/6, (3t^3-6t^2+4)/6, ...");
-    outtextxy(15, 450, "Press any key to exit...");
+    outtextxy(15, 10, "Uniform cubic B-spline");
+    outtextxy(15, 450, "Press any key...");
 
     getch();
     closegraph();

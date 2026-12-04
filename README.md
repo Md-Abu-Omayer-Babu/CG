@@ -1,7 +1,7 @@
 # Computer Graphics Lab — C++ with `graphics.h`
 
 18 short, standalone lab programs, ready for the exam. One file per experiment,
-same skeleton everywhere, only the algorithm changes.
+one clear demo per file, same skeleton everywhere — only the algorithm changes.
 
 ```
 Linux/     tested version for this machine (VS Code + X11 graphics.h shim)

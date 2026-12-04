@@ -1,19 +1,15 @@
-/*
- * Experiment 06 : Geometric transformations of an object
- * Translation : x' = x + tx ,          y' = y + ty
- * Rotation    : x' = x cosA - y sinA , y' = x sinA + y cosA
- * Scaling     : x' = sx * x ,          y' = sy * y
- * (all about the origin, which is placed at screen point 320,240)
- */
+// Exp 06 - geometric transformations: translation, rotation, scaling
 #include <graphics.h>
 #include <conio.h>
 #include <math.h>
 
-#define PI 3.14159265358979
+#define PI 3.14159265
+
 struct Pt { double x, y; };
 
-void drawPoly(Pt p[], int n, int c) {
-    setcolor(c);
+// The origin (0,0) is at screen point (320,240).
+void drawPoly(Pt p[], int n, int color) {
+    setcolor(color);
     for (int i = 0; i < n; i++) {
         int j = (i + 1) % n;
         line(320 + (int)(p[i].x + 0.5), 240 - (int)(p[i].y + 0.5),
@@ -22,11 +18,15 @@ void drawPoly(Pt p[], int n, int c) {
 }
 
 void translate(Pt p[], int n, double tx, double ty) {
-    for (int i = 0; i < n; i++) { p[i].x += tx; p[i].y += ty; }
+    for (int i = 0; i < n; i++) {
+        p[i].x += tx;
+        p[i].y += ty;
+    }
 }
 
-void rotate(Pt p[], int n, double deg) {
-    double a = deg * PI / 180.0, c = cos(a), s = sin(a);
+void rotate(Pt p[], int n, double angle) {
+    double a = angle * PI / 180.0;
+    double c = cos(a), s = sin(a);
     for (int i = 0; i < n; i++) {
         double x = p[i].x, y = p[i].y;
         p[i].x = x * c - y * s;
@@ -35,7 +35,10 @@ void rotate(Pt p[], int n, double deg) {
 }
 
 void scale(Pt p[], int n, double sx, double sy) {
-    for (int i = 0; i < n; i++) { p[i].x *= sx; p[i].y *= sy; }
+    for (int i = 0; i < n; i++) {
+        p[i].x *= sx;
+        p[i].y *= sy;
+    }
 }
 
 int main() {
@@ -60,12 +63,10 @@ int main() {
     scale(a, 3, 1.6, 1.6);
     drawPoly(a, 3, GREEN);
 
-    setcolor(WHITE);   outtextxy(15, 10, "Geometric transformations (object moves)");
-    outtextxy(15, 30, "WHITE : original");
-    setcolor(YELLOW);  outtextxy(15, 48, "YELLOW: translated (+130,+40)");
-    setcolor(CYAN);    outtextxy(15, 66, "CYAN  : rotated 45 deg");
-    setcolor(GREEN);   outtextxy(15, 84, "GREEN : scaled 1.6x");
-    setcolor(WHITE);   outtextxy(15, 450, "Press any key to exit...");
+    setcolor(WHITE);
+    outtextxy(15, 10, "Geometric transformations: WHITE original");
+    outtextxy(15, 28, "YELLOW translated, CYAN rotated, GREEN scaled");
+    outtextxy(15, 450, "Press any key...");
 
     getch();
     closegraph();

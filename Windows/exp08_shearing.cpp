@@ -1,17 +1,11 @@
-/*
- * Experiment 08 : Shearing transformation
- * X-shear : x' = x + shx * y , y' = y
- * Y-shear : x' = x ,           y' = y + shy * x
- * Both    : x' = x + shx * y , y' = y + shy * x
- * (about the origin at screen point 320,240; shx = shy = 0.6)
- */
+// Exp 08 - shearing along X, along Y, and along both axes
 #include <graphics.h>
 #include <conio.h>
 
 struct Pt { double x, y; };
 
-void drawPoly(Pt p[], int n, int c) {
-    setcolor(c);
+void drawPoly(Pt p[], int n, int color) {
+    setcolor(color);
     for (int i = 0; i < n; i++) {
         int j = (i + 1) % n;
         line(320 + (int)(p[i].x + 0.5), 240 - (int)(p[i].y + 0.5),
@@ -20,11 +14,13 @@ void drawPoly(Pt p[], int n, int c) {
 }
 
 void shearX(Pt p[], int n, double shx) {
-    for (int i = 0; i < n; i++) p[i].x += shx * p[i].y;
+    for (int i = 0; i < n; i++)
+        p[i].x += shx * p[i].y;
 }
 
 void shearY(Pt p[], int n, double shy) {
-    for (int i = 0; i < n; i++) p[i].y += shy * p[i].x;
+    for (int i = 0; i < n; i++)
+        p[i].y += shy * p[i].x;
 }
 
 void shearXY(Pt p[], int n, double shx, double shy) {
@@ -57,12 +53,9 @@ int main() {
     shearXY(a, 4, 0.6, 0.6);
     drawPoly(a, 4, GREEN);
 
-    setcolor(WHITE);   outtextxy(15, 10, "Shearing transformation (shx = shy = 0.6)");
-    outtextxy(15, 30, "WHITE : original rectangle");
-    setcolor(YELLOW);  outtextxy(15, 48, "YELLOW: X-shear");
-    setcolor(CYAN);    outtextxy(15, 66, "CYAN  : Y-shear");
-    setcolor(GREEN);   outtextxy(15, 84, "GREEN : X-Y shear");
-    setcolor(WHITE);   outtextxy(15, 450, "Press any key to exit...");
+    setcolor(WHITE);
+    outtextxy(15, 10, "Shearing: WHITE original, YELLOW X, CYAN Y, GREEN XY");
+    outtextxy(15, 450, "Press any key...");
 
     getch();
     closegraph();

@@ -335,5 +335,5 @@ Then remember:
 * Subdivision = outcodes + midpoint recursion.
 
 If the examiner asks for a "short program", the files here are the expected
-size (most are 30–90 lines; Experiment 11 is longer because Weiler–Atherton
+size (most are 40–80 lines; Experiment 11 is longer because Weiler–Atherton
 really needs the extra list handling). Comments are already in each file.

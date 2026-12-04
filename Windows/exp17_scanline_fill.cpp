@@ -1,10 +1,4 @@
-/*
- * Experiment 17 : Scan-line polygon filling
- * For each scan line y:
- *   1. find all polygon edges crossing y,
- *   2. compute the x intersection,
- *   3. sort the x values and fill between pairs (x0,x1), (x2,x3), ...
- */
+// Exp 17 - scan-line polygon filling
 #include <graphics.h>
 #include <conio.h>
 #include <vector>
@@ -24,41 +18,41 @@ int main() {
     int gd = DETECT, gm;
     initgraph(&gd, &gm, "");
 
-    /* find vertical extent */
     int ymin = 480, ymax = 0;
     for (int i = 0; i < n; i++) {
         if (poly[i].y < ymin) ymin = (int)poly[i].y;
         if (poly[i].y > ymax) ymax = (int)poly[i].y;
     }
 
-    /* fill */
+    // Fill one scan line at a time.
     setcolor(YELLOW);
     for (int y = ymin; y <= ymax; y++) {
         vector<double> xs;
+
+        // Find every polygon edge that crosses this scan line.
         for (int i = 0; i < n; i++) {
-            Pt a = poly[i], b = poly[(i + 1) % n];
+            Pt a = poly[i];
+            Pt b = poly[(i + 1) % n];
             if ((a.y <= y && b.y > y) || (b.y <= y && a.y > y)) {
                 double x = a.x + (y - a.y) * (b.x - a.x) / (b.y - a.y);
                 xs.push_back(x);
             }
         }
+
+        // Sort the crossings, then fill between pairs.
         sort(xs.begin(), xs.end());
-        for (int k = 0; k + 1 < (int)xs.size(); k += 2) {
+        for (int k = 0; k + 1 < (int)xs.size(); k += 2)
             line((int)(xs[k] + 0.5), y, (int)(xs[k + 1] + 0.5), y);
-        }
     }
 
-    /* outline */
+    // Outline
     setcolor(WHITE);
-    for (int i = 0; i < n; i++) {
-        int j = (i + 1) % n;
+    for (int i = 0; i < n; i++)
         line((int)poly[i].x, (int)poly[i].y,
-             (int)poly[j].x, (int)poly[j].y);
-    }
+             (int)poly[(i + 1) % n].x, (int)poly[(i + 1) % n].y);
 
-    outtextxy(15, 10, "Scan-line polygon filling");
-    outtextxy(15, 30, "WHITE outline, YELLOW filled interior");
-    outtextxy(15, 450, "Press any key to exit...");
+    outtextxy(15, 10, "Scan-line filled polygon");
+    outtextxy(15, 450, "Press any key...");
 
     getch();
     closegraph();
