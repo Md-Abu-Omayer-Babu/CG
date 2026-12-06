@@ -42,8 +42,9 @@ Double-click **`build_all.bat`**. It compiles every `exp*.cpp` into `build\`.
 Open a program in Code::Blocks and press **F9** (build and run), or run the
 `.exe` from `build\`.
 
-Every program waits for a key press at the end (`getch()`), so the window stays
-open until you press a key or close it.
+Every program first asks for the user-given values; press **Enter** to accept
+the built-in demo value. It then waits for a key press at the end (`getch()`),
+so the window stays open until you press a key or close it.
 
 ## Notes
 

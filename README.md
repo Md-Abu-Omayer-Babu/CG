@@ -3,9 +3,15 @@
 18 short, standalone lab programs, ready for the exam. One file per experiment,
 one clear demo per file, same skeleton everywhere — only the algorithm changes.
 
+Every program asks for the values that the question paper calls "user-given".
+Press **Enter** to accept the built-in demo value.  If input is redirected or
+unavailable (for example when taking an automatic screenshot), the defaults are
+used automatically, so the programs still run unattended.
+
 ```
 Linux/     tested version for this machine (VS Code + X11 graphics.h shim)
 Windows/   identical .cpp files for Code::Blocks / Dev-C++ with WinBGIm
+TurboC/    Turbo C++ 3.00 versions (no STL, fixed-size arrays)
 screenshots/  expected output of every program
 CHEATSHEET.md  formulas + viva questions (read this before the exam)
 ```
@@ -60,28 +66,42 @@ The window is 640×480. Press any key (or close the window) to exit.
 The sources are byte-identical to the Linux ones. `initgraph(&gd, &gm, "")`
 works with WinBGIm; Turbo C++ users would use their BGI path instead.
 
+## Quick start — Turbo C++ 3.00
+
+The `TurboC/` folder contains one `.cpp` per experiment for the 16-bit Turbo
+C++ 3.00 compiler.  It uses **no STL and no modern headers** (`<cmath>`,
+`<iostream>`, `<vector>`, etc. do not exist there).  Open a file in the Turbo
+C++ IDE and check the BGI path in `initgraph`:
+
+```c
+initgraph(&gd, &gm, (char *)"C:\\TC\\BGI");
+```
+
+See `TurboC/README.md` for details and memory notes (Experiment 16 uses a
+reduced-size depth buffer to fit the 16-bit data segment).
+
 ## Experiments
 
 | # | File | What it draws |
 |---|------|----------------|
-| 01 | `exp01_line_direct_dda.cpp` | line by `y = mx + c` and by DDA |
-| 02 | `exp02_bresenham_line.cpp` | one general all-octant Bresenham line routine |
-| 03 | `exp03_circle_poly_trig.cpp` | circle by symmetry + polynomial, and by trigonometry |
-| 04 | `exp04_bresenham_circle.cpp` | Bresenham circle, `p = 3 - 2r` |
-| 05 | `exp05_midpoint_circle.cpp` | midpoint circle, `p = 1 - r` |
-| 06 | `exp06_geometric_transform.cpp` | object translation, rotation, scaling |
-| 07 | `exp07_coordinate_transform.cpp` | the same three as coordinate-axis changes |
-| 08 | `exp08_shearing.cpp` | X-shear, Y-shear, combined shear |
-| 09 | `exp09_cohen_sutherland.cpp` | Cohen–Sutherland line clipping |
-| 10 | `exp10_liang_barsky.cpp` | Liang–Barsky parametric line clipping |
-| 11 | `exp11_weiler_atherton.cpp` | Weiler–Atherton polygon clipping |
-| 12 | `exp12_sutherland_hodgman.cpp` | Sutherland–Hodgman polygon clipping |
-| 13 | `exp13_bezier_blending.cpp` | cubic Bezier curve from Bernstein blending |
-| 14 | `exp14_quadratic_surface.cpp` | hyperbolic paraboloid wireframe |
-| 15 | `exp15_bspline.cpp` | uniform cubic B-spline curve |
-| 16 | `exp16_z_buffer.cpp` | two intersecting triangles with a depth buffer |
-| 17 | `exp17_scanline_fill.cpp` | scan-line polygon fill |
-| 18 | `exp18_midpoint_subdivision.cpp` | midpoint-subdivision line clipping |
+| 01 | `exp01_line_direct_dda.cpp` | line by `y = mx + c` and by DDA, testing `m < 1`, `m > 1`, `m < 0` |
+| 02 | `exp02_bresenham_line.cpp` | all-octant Bresenham line + decision-parameter table |
+| 03 | `exp03_circle_poly_trig.cpp` | circle by 8-way symmetry, second-order polynomial, trigonometry |
+| 04 | `exp04_bresenham_circle.cpp` | Bresenham circle `d = 3 - 2r` + one-octant point table |
+| 05 | `exp05_midpoint_circle.cpp` | midpoint circle `p = 1 - r` |
+| 06 | `exp06_geometric_transform.cpp` | homogeneous translation, rotation about origin/pivot, scaling |
+| 07 | `exp07_coordinate_transform.cpp` | axis translation/rotation/scaling + inverse verification |
+| 08 | `exp08_shearing.cpp` | x-shear, y-shear, combined xy-shear with matrices |
+| 09 | `exp09_cohen_sutherland.cpp` | Cohen–Sutherland clipping with accepted/rejected/partial classification |
+| 10 | `exp10_liang_barsky.cpp` | Liang–Barsky `p,q` clipping + computation comparison |
+| 11 | `exp11_sutherland_hodgman.cpp` | Sutherland–Hodgman clipping with vertex list after each stage |
+| 12 | `exp12_weiler_atherton.cpp` | Weiler–Atherton clipping of a concave polygon into multiple pieces |
+| 13 | `exp13_bezier_blending.cpp` | cubic Bezier, the four blending functions, moved control point |
+| 14 | `exp14_parametric_surfaces.cpp` | sphere, ellipsoid and paraboloid wireframes |
+| 15 | `exp15_bspline.cpp` | Cox–de Boor B-spline of arbitrary order, two orders compared |
+| 16 | `exp16_z_buffer.cpp` | three overlapping triangles with a depth buffer |
+| 17 | `exp17_scanline_fill.cpp` | scan-line fill using an Edge Table and Active Edge Table |
+| 18 | `exp18_warnock.cpp` | Warnock area-subdivision hidden-surface removal |
 
 Each file starts with a short comment giving the formula/algorithm, so the code
 is self-explanatory during a viva.
